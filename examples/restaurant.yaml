@@ -1,0 +1,19 @@
+views:
+  - title: Menu 1
+    path: screen1
+    panel: true
+    cards:
+      - type: custom:xibo-player-card
+        name: Restaurant 1
+        player_url: https://cms.example.com/player/pwa/
+        fullscreen: true
+        show_controls: false
+  - title: Menu 2
+    path: screen2
+    panel: true
+    cards:
+      - type: custom:xibo-player-card
+        name: Restaurant 2
+        player_url: https://cms.example.com/player/pwa/
+        fullscreen: true
+        show_controls: false
