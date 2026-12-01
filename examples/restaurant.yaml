@@ -1,10 +1,12 @@
+# Example: four physical kiosk browsers open separate Lovelace views.
+# Each browser has its own player registration and local storage.
 views:
   - title: Menu 1
     path: screen1
     panel: true
     cards:
       - type: custom:xibo-player-card
-        name: Restaurant 1
+        name: Restaurant Screen 1
         player_url: https://cms.example.com/player/pwa/
         fullscreen: true
         show_controls: false
@@ -13,7 +15,25 @@ views:
     panel: true
     cards:
       - type: custom:xibo-player-card
-        name: Restaurant 2
+        name: Restaurant Screen 2
+        player_url: https://cms.example.com/player/pwa/
+        fullscreen: true
+        show_controls: false
+  - title: Menu 3
+    path: screen3
+    panel: true
+    cards:
+      - type: custom:xibo-player-card
+        name: Restaurant Screen 3
+        player_url: https://cms.example.com/player/pwa/
+        fullscreen: true
+        show_controls: false
+  - title: Menu 4
+    path: screen4
+    panel: true
+    cards:
+      - type: custom:xibo-player-card
+        name: Restaurant Screen 4
         player_url: https://cms.example.com/player/pwa/
         fullscreen: true
         show_controls: false
