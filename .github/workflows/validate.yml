@@ -1,0 +1,30 @@
+name: Test HA Xibo Browser Player
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Python and JSON
+        run: |
+          python -m compileall -q custom_components tests
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path('custom_components/xibo_player').rglob('*.json'):
+              json.loads(p.read_text())
+          PY
+      - name: Check frontend and tests
+        run: |
+          node --check custom_components/xibo_player/frontend/xibo-player-card.js
+          node --test tests/card.test.mjs
