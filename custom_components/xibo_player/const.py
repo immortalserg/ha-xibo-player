@@ -1,0 +1,5 @@
+"""Xibo Browser Player constants."""
+DOMAIN = "xibo_player"
+CONF_CMS_URL = "cms_url"
+CONF_PLAYER_URL = "player_url"
+CARD_URL = "/xibo_player/xibo-player-card.js"
