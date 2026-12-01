@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/immortalserg/ha-xibo-player/actions/workflows/validate.yml/badge.svg)](https://github.com/immortalserg/ha-xibo-player/actions/workflows/validate.yml)
 
-**Experimental 0.1.0.** Custom Home Assistant integration and Lovelace card for a *separately hosted* Xibo-compatible browser player.
+**Experimental 0.1.1.** Custom Home Assistant integration and Lovelace card for a *separately hosted* Xibo-compatible browser player.
 
 ## Features
 
@@ -22,7 +22,7 @@ The integration does **not** implement XMDS, playback or offline storage itself.
 
 1. In HACS add `https://github.com/immortalserg/ha-xibo-player` as a **custom integration** repository and install Xibo Browser Player (or manually copy `custom_components/xibo_player` to `/config/custom_components/xibo_player`).
 2. Restart HA. Go to **Settings → Devices & services → Add integration → Xibo Browser Player**; configure CMS and the already deployed PWA URL.
-3. Go to **Settings → Dashboards → Resources**, add `/xibo_player/xibo-player-card.js` as a **JavaScript module**. Refresh the browser.
+3. The integration automatically registers `/xibo_player/xibo-player-card.js` as a JavaScript module in Lovelace storage mode, without duplicating an existing resource. Refresh the browser. If using YAML resource mode, add the URL manually under `lovelace.resources` with `type: module`.
 4. Create a dedicated dashboard and `panel: true` view. Example:
 
 ```yaml
