@@ -16,7 +16,7 @@
 
 The integration does **not** implement XMDS, playback or offline storage itself. Use the existing, open-source [xiboplayer PWA](https://github.com/xiboplayer/xiboplayer/tree/main/packages/pwa) for these features. Upstream xiboplayer supports Xibo layouts, XMDS/REST, schedules, caching, registration and media playback.
 
-**The existing Xibo CMS Home Assistant app does not yet include the PWA files.** Installing this integration alone will not make `/player/pwa/` work. Build and deploy the upstream PWA `packages/pwa/dist/` under your CMS origin (e.g. `https://cms.example.org/player/pwa/`) or use a compatible standalone hosting/proxy setup. See [PWA installation instructions](https://www.xiboplayer.org/docs/players/pwa). A follow-up change to the Xibo CMS add-on will automate this deployment.
+**Xibo CMS Home Assistant add-on 0.2.2 or newer** packages the pinned PWA under `http://HOME_ASSISTANT_IP:8088/player/pwa/`. Install/update it from [immortalserg/ha-apps](https://github.com/immortalserg/ha-apps) after its container image is published. With older CMS add-on versions you must [deploy the PWA separately](https://www.xiboplayer.org/docs/players/pwa). To embed the PWA in Home Assistant set `pwa_frame_origins` in Xibo CMS add-on settings to your Home Assistant origin, e.g. `http://192.168.1.20:8123` or `https://ha.example.org` (not the whole dashboard path). Restart the CMS add-on to apply the framing policy.
 
 ## Install into Home Assistant
 
@@ -57,7 +57,7 @@ Run a kiosk-capable browser in kiosk/fullscreen mode. The card's fullscreen butt
 
 ## Next steps
 
-Automate PWA deployment in [immortalserg/ha-apps](https://github.com/immortalserg/ha-apps), test registration, multiple independent screens, layouts and XMR against the running CMS, and expose an authenticated screen-health bridge.
+The [CMS add-on 0.2.2 change](https://github.com/immortalserg/ha-apps/pull/12) bundles PWA. Remaining: confirm published image and test real screen registration, multiple independent screens, layouts and XMR against the running CMS, then expose an authenticated screen-health bridge.
 
 ## License
 
