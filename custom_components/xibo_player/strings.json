@@ -1,0 +1,34 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Xibo CMS",
+        "description": "A browser PWA engine must already be deployed separately; this integration does not install or authorize it.",
+        "data": {
+          "name": "Name",
+          "cms_url": "CMS URL",
+          "player_url": "PWA player URL (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Please use valid HTTP(S) URLs without login or query parameters."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Xibo player URLs",
+        "description": "To change the CMS URL, remove and add this integration again.",
+        "data": {
+          "name": "Name",
+          "cms_url": "CMS URL",
+          "player_url": "PWA player URL"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Check URL and name; to change CMS address remove and re-add integration."
+    }
+  }
+}
