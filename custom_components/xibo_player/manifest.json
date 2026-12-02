@@ -1,7 +1,7 @@
 {
   "domain": "xibo_player",
   "name": "Xibo Browser Player",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "documentation": "https://github.com/immortalserg/ha-xibo-player",
   "issue_tracker": "https://github.com/immortalserg/ha-xibo-player/issues",
   "codeowners": [
