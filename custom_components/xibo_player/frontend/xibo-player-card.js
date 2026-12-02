@@ -1,5 +1,5 @@
 /* Home Assistant Xibo PWA viewer. This is an iframe adapter, not an XMDS renderer. */
-const XIBO_CARD_VERSION = "0.1.0";
+const XIBO_CARD_VERSION = "0.1.2";
 
 function xiboSafeUrl(input) {
   if (typeof input !== "string" || !input.trim()) return "";
@@ -24,6 +24,7 @@ class XiboPlayerCard extends HTMLElement {
   setConfig(config) {
     if (!config || typeof config !== "object") throw new Error("Missing card config");
     if (config.player_url && !xiboSafeUrl(config.player_url)) throw new Error("player_url must use HTTP(S) without credentials, query or fragment");
+    if (config.display_id != null && config.display_id !== "" && !/^[1-8]$/.test(String(config.display_id))) throw new Error("display_id must be 1–8 or empty");
     this._config = {fullscreen: true, show_controls: true, ...config};
     this._render();
   }
@@ -34,9 +35,12 @@ class XiboPlayerCard extends HTMLElement {
 
   _getUrl() {
     const specified = xiboSafeUrl(this._config.player_url);
-    if (specified) return specified;
     const entity = this._config.entity && this._hass?.states?.[this._config.entity];
-    return xiboSafeUrl(entity?.attributes?.player_url);
+    const base = specified || xiboSafeUrl(entity?.attributes?.player_url);
+    if (!base || !this._config.display_id) return base;
+    const url = new URL(base);
+    url.port = String(8089 + Number(this._config.display_id));
+    return url.href;
   }
 
   _render() {
@@ -120,6 +124,7 @@ class XiboPlayerCardEditor extends HTMLElement {
     for (const [field,title,type] of [
       ["name","Display name","text"],
       ["player_url","PWA player URL","url"],
+      ["display_id","Independent display slot (1–8; empty = existing display)","text"],
       ["entity","Optional CMS connection binary sensor","text"]
     ]) {
       const label = document.createElement("label");
