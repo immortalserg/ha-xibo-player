@@ -1,5 +1,5 @@
 /* Home Assistant Xibo PWA viewer. This is an iframe adapter, not an XMDS renderer. */
-const XIBO_CARD_VERSION = "0.1.2";
+const XIBO_CARD_VERSION = "0.1.3";
 
 function xiboSafeUrl(input) {
   if (typeof input !== "string" || !input.trim()) return "";
@@ -39,7 +39,7 @@ class XiboPlayerCard extends HTMLElement {
     const base = specified || xiboSafeUrl(entity?.attributes?.player_url);
     if (!base || !this._config.display_id) return base;
     const url = new URL(base);
-    url.port = String(8089 + Number(this._config.display_id));
+    url.port = String(8090 + Number(this._config.display_id));
     return url.href;
   }
 
